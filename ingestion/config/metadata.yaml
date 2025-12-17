@@ -1,0 +1,21 @@
+defaults:
+  classification: internal
+  owner: unknown
+  retention_years: 5
+
+folder_mapping:
+  compliance:
+    classification: confidential
+    owner: compliance
+  finance:
+    classification: confidential
+    owner: finance
+  engineering:
+    classification: internal
+    owner: engineering
+  operations:
+    classification: internal
+    owner: operations
+  public:
+    classification: public
+    owner: public
