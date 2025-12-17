@@ -47,3 +47,29 @@ ingest:
 	python3 ingestion/scripts/ingest_local.py \
 		--source data/knowledge \
 		--milvus $$MILVUS_URI
+
+sync-gdrive:
+	./sync/rclone/sync.sh gdrive CompanyPolicies data/staging/incoming/compliance
+
+sync-onedrive:
+	./sync/rclone/sync.sh onedrive Compliance data/staging/incoming/compliance
+
+sync-s3:
+	./sync/rclone/sync.sh s3 company-knowledge/compliance data/staging/incoming/compliance
+
+ingest-cloud:
+	python ingestion/scripts/ingest_local.py \
+		--source data/staging/validated \
+		--milvus $$MILVUS_URI \
+		--collection compliance_cloud
+
+classify:
+	python ingestion/scripts/classify_and_validate.py
+
+ingest-safe:
+	make classify
+	python ingestion/scripts/ingest_local.py \
+		--source data/staging/validated \
+		--milvus $$MILVUS_URI \
+		--collection compliance_safe \
+		--drop

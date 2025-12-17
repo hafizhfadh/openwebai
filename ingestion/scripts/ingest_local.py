@@ -82,6 +82,12 @@ def main(args):
                 **domain_meta,
             })
 
+            d.metadata.update({
+                "collection": args.collection,
+                "classification": domain_meta.get("classification"),
+                "owner": domain_meta.get("owner"),
+            })
+
         documents.extend(docs)
 
     chunks = splitter.split_documents(documents)

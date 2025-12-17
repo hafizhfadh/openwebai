@@ -23,10 +23,19 @@ services:
 
       EMBEDDING_MODEL: ${EMBEDDING_MODEL:-sentence-transformers/all-MiniLM-L6-v2}
       EMBEDDING_DEVICE: ${EMBEDDING_DEVICE:-cpu}
+
+      AUTH_TYPE: oidc
+      OIDC_ISSUER_URL: http://keycloak:8080/realms/llm-platform
+      OIDC_CLIENT_ID: openwebui
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET}
+      OIDC_SCOPES: openid profile email
+      OIDC_USERNAME_CLAIM: preferred_username
+      OIDC_ROLE_CLAIM: realm_access.roles
     ports:
       - "3000:8080"
     volumes:
       - openwebui_data:/app/backend/data
+      - ./logs/openwebui:/app/backend/logs
     depends_on:
       milvus:
         condition: service_healthy
@@ -92,9 +101,23 @@ services:
       retries: 3
     restart: unless-stopped
 
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    container_name: keycloak
+    command: start-dev
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin123
+    ports:
+      - "8081:8080"
+    volumes:
+      - keycloak_data:/opt/keycloak/data
+    restart: unless-stopped
+
 volumes:
   ollama_data:
   openwebui_data:
   etcd_data:
   minio_data:
   milvus_data:
+  keycloak_data:
