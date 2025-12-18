@@ -31,6 +31,9 @@ services:
       OIDC_SCOPES: openid profile email
       OIDC_USERNAME_CLAIM: preferred_username
       OIDC_ROLE_CLAIM: realm_access.roles
+
+      WEBUI_LOG_LEVEL: INFO
+      GLOBAL_LOG_LEVEL: INFO
     ports:
       - "3000:8080"
     volumes:
@@ -41,6 +44,12 @@ services:
         condition: service_healthy
       ollama:
         condition: service_started
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+        labels: "service=openwebui"
     restart: unless-stopped
 
   etcd:

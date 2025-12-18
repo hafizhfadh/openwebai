@@ -1,0 +1,52 @@
+openwebui  | Loading WEBUI_SECRET_KEY from file, not provided as an environment variable.
+openwebui  | Generating WEBUI_SECRET_KEY
+openwebui  | Loading WEBUI_SECRET_KEY from .webui_secret_key
+openwebui  | INFO:open_webui.env:GLOBAL_LOG_LEVEL: INFO
+openwebui  | INFO:open_webui.env:AUDIO_LOG_LEVEL: INFO
+openwebui  | INFO:open_webui.env:COMFYUI_LOG_LEVEL: INFO
+openwebui  | INFO:open_webui.env:CONFIG_LOG_LEVEL: INFO
+openwebui  | INFO:open_webui.env:DB_LOG_LEVEL: INFO
+openwebui  | INFO:open_webui.env:IMAGES_LOG_LEVEL: INFO
+openwebui  | INFO:open_webui.env:MAIN_LOG_LEVEL: INFO
+openwebui  | INFO:open_webui.env:MODELS_LOG_LEVEL: INFO
+openwebui  | INFO:open_webui.env:OLLAMA_LOG_LEVEL: INFO
+openwebui  | INFO:open_webui.env:OPENAI_LOG_LEVEL: INFO
+openwebui  | INFO:open_webui.env:RAG_LOG_LEVEL: INFO
+openwebui  | INFO:open_webui.env:WEBHOOK_LOG_LEVEL: INFO
+openwebui  | INFO:open_webui.env:SOCKET_LOG_LEVEL: INFO
+openwebui  | INFO:open_webui.env:OAUTH_LOG_LEVEL: INFO
+openwebui  | INFO:open_webui.internal.wrappers:Connected to SQLite database
+openwebui  | INFO:open_webui.internal.db:Starting migrations
+openwebui  | INFO:open_webui.internal.db:There is nothing to migrate
+openwebui  | INFO:open_webui.env:Running migrations
+openwebui  | INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+openwebui  | INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+openwebui  | INFO  [open_webui.env] 'ENABLE_DIRECT_CONNECTIONS' loaded from the latest database entry
+openwebui  | INFO  [open_webui.env] 'ENABLE_BASE_MODELS_CACHE' loaded from the latest database entry
+openwebui  | INFO  [open_webui.env] 'ENABLE_SIGNUP' loaded from the latest database entry
+openwebui  | WARNI [open_webui.env] 
+openwebui  | 
+openwebui  | WARNING: CORS_ALLOW_ORIGIN IS SET TO '*' - NOT RECOMMENDED FOR PRODUCTION DEPLOYMENTS.
+openwebui  | 
+openwebui  | INFO  [open_webui.env] VECTOR_DB: milvus
+openwebui  | INFO  [open_webui.env] Embedding model set: sentence-transformers/all-MiniLM-L6-v2
+openwebui  | WARNI [langchain_community.utils.user_agent] USER_AGENT environment variable not set, consider setting it to identify your requests.
+openwebui  | 
+openwebui  |  ██████╗ ██████╗ ███████╗███╗   ██╗    ██╗    ██╗███████╗██████╗ ██╗   ██╗██╗
+openwebui  | ██╔═══██╗██╔══██╗██╔════╝████╗  ██║    ██║    ██║██╔════╝██╔══██╗██║   ██║██║
+openwebui  | ██║   ██║██████╔╝█████╗  ██╔██╗ ██║    ██║ █╗ ██║█████╗  ██████╔╝██║   ██║██║
+openwebui  | ██║   ██║██╔═══╝ ██╔══╝  ██║╚██╗██║    ██║███╗██║██╔══╝  ██╔══██╗██║   ██║██║
+openwebui  | ╚██████╔╝██║     ███████╗██║ ╚████║    ╚███╔███╔╝███████╗██████╔╝╚██████╔╝██║
+openwebui  |  ╚═════╝ ╚═╝     ╚══════╝╚═╝  ╚═══╝     ╚══╝╚══╝ ╚══════╝╚═════╝  ╚═════╝ ╚═╝
+openwebui  | 
+openwebui  | 
+openwebui  | v0.6.41 - building the best AI user interface.
+openwebui  | 
+openwebui  | https://github.com/open-webui/open-webui
+openwebui  | 
+openwebui  | Fetching 30 files:   0%|          | 0/30 [00:00<?, ?it/s]Fetching 30 files: 100%|██████████| 30/30 [00:00<00:00, 21247.74it/s]
+openwebui  | INFO:     Started server process [1]
+openwebui  | INFO:     Waiting for application startup.
+openwebui  | 2025-12-17 17:02:47.147 | INFO     | open_webui.utils.logger:start_logger:162 - GLOBAL_LOG_LEVEL: INFO
+openwebui  | 2025-12-17 17:02:47.148 | INFO     | open_webui.main:lifespan:579 - Installing external dependencies of functions and tools...
+openwebui  | 2025-12-17 17:02:47.167 | INFO     | open_webui.utils.plugin:install_frontmatter_requirements:283 - No requirements found in frontmatter.

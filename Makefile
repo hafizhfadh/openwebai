@@ -73,3 +73,6 @@ ingest-safe:
 		--milvus $$MILVUS_URI \
 		--collection compliance_safe \
 		--drop
+
+export-logs:
+	./scripts/export_openwebui_logs.sh
